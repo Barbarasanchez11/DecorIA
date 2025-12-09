@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import SnowAnimation from './components/SnowAnimation'
 import './App.css'
 
 interface ChaosScenario {
@@ -74,99 +75,101 @@ function App() {
   }
 
   return (
-    <div className="app">
-      <header className="header">
-        <h1>🎄 DecoAgent 🎄</h1>
-        <p className="subtitle">Asistente de Decoración Navideña con IA</p>
-      </header>
+    <>
+      <SnowAnimation />
+      <div className="app">
+        <header className="header">
+          <h1>🎄 DecoAgent 🎄</h1>
+          <p className="subtitle">Asistente de Decoración Navideña con IA</p>
+        </header>
 
-      <main className="main">
-        <section className="input-section">
-          <h2>Describe tu familia</h2>
-          <p className="description">
-            Cuéntanos sobre tu familia: mascotas, niños, espacio disponible, nivel de caos...
-          </p>
-          <textarea
-            value={description}
-            onChange={(e) => setDescription(e.target.value)}
-            placeholder="Ejemplo: Tengo dos gatos, un perro, un niño pequeño de 3 años y una casa pequeña..."
-            rows={6}
-            className="textarea"
-          />
-          <button
-            onClick={handleGenerate}
-            disabled={loading}
-            className="btn-primary"
-          >
-            {loading ? '⏳ Generando...' : '✨ Generar Plan Navideño Completo'}
-          </button>
-        </section>
-
-        {loading && (
-          <section className="loading-section">
-            <div className="spinner"></div>
-            <p>El elfo está analizando tu situación... 🧝‍♂️</p>
-          </section>
-        )}
-
-        {error && (
-          <section className="error-section">
-            <p className="error-message">{error}</p>
-          </section>
-        )}
-
-        {chaosScenarios.length > 0 && (
-          <section className="chaos-section">
-            <h2>🎲 Escenarios de Caos Detectados</h2>
-            <p className="section-description">
-              Estos son los posibles desastres navideños que podrían ocurrir...
+        <main className="main">
+          <section className="input-section">
+            <h2>Describe tu familia</h2>
+            <p className="description">
+              Cuéntanos sobre tu familia: mascotas, niños, espacio disponible, nivel de caos...
             </p>
-            <div className="chaos-grid">
-              {chaosScenarios.map((scenario, index) => (
-                <div key={index} className="chaos-card">
-                  <span className="chaos-emoji">{scenario.emoji}</span>
-                  <h3 className="chaos-title">{scenario.titulo}</h3>
-                  <p className="chaos-text">{scenario.texto}</p>
-                </div>
-              ))}
-            </div>
+            <textarea
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
+              placeholder="Ejemplo: Tengo dos gatos, un perro, un niño pequeño de 3 años y una casa pequeña..."
+              rows={6}
+              className="textarea"
+            />
+            <button
+              onClick={handleGenerate}
+              disabled={loading}
+              className="btn-primary"
+            >
+              {loading ? '⏳ Generando...' : '✨ Generar Plan Navideño Completo'}
+            </button>
           </section>
-        )}
 
-        {decorationPlan && (
-          <section className="result-section">
-            <h2>🎁 Tu Plan de Decoración Personalizado</h2>
-            
-            <div className={`risk-badge risk-${decorationPlan.nivel_de_riesgo}`}>
-              <span className="risk-label">Nivel de Riesgo:</span>
-              <span className="risk-value">{decorationPlan.nivel_de_riesgo}</span>
-            </div>
+          {loading && (
+            <section className="loading-section">
+              <div className="spinner"></div>
+              <p>El elfo está analizando tu situación... 🧝‍♂️</p>
+            </section>
+          )}
 
-            <div className="plan-section">
-              <h3>📋 Plan de Decoración</h3>
-              <div className="plan-content">{decorationPlan.plan_decoracion}</div>
-            </div>
+          {error && (
+            <section className="error-section">
+              <p className="error-message">{error}</p>
+            </section>
+          )}
 
-            {decorationPlan.mensajes_de_alerta && decorationPlan.mensajes_de_alerta.length > 0 && (
-              <div className="alerts-section">
-                <h3>⚠️ Mensajes de Alerta</h3>
-                <ul className="alerts-list">
-                  {decorationPlan.mensajes_de_alerta.map((alert, index) => (
-                    <li key={index}>{alert}</li>
-                  ))}
-                </ul>
+          {chaosScenarios.length > 0 && (
+            <section className="chaos-section">
+              <h2>🎲 Escenarios de Caos Detectados</h2>
+              <p className="section-description">
+                Estos son los posibles desastres navideños que podrían ocurrir...
+              </p>
+              <div className="chaos-grid">
+                {chaosScenarios.map((scenario, index) => (
+                  <div key={index} className="chaos-card">
+                    <span className="chaos-emoji">{scenario.emoji}</span>
+                    <h3 className="chaos-title">{scenario.titulo}</h3>
+                    <p className="chaos-text">{scenario.texto}</p>
+                  </div>
+                ))}
               </div>
-            )}
-          </section>
-        )}
-      </main>
+            </section>
+          )}
 
-      <footer className="footer">
-        <p>Hecho con ❤️ y un poco de caos navideño</p>
-      </footer>
-    </div>
+          {decorationPlan && (
+            <section className="result-section">
+              <h2>🎁 Tu Plan de Decoración Personalizado</h2>
+              
+              <div className={`risk-badge risk-${decorationPlan.nivel_de_riesgo}`}>
+                <span className="risk-label">Nivel de Riesgo:</span>
+                <span className="risk-value">{decorationPlan.nivel_de_riesgo}</span>
+              </div>
+
+              <div className="plan-section">
+                <h3>📋 Plan de Decoración</h3>
+                <div className="plan-content">{decorationPlan.plan_decoracion}</div>
+              </div>
+
+              {decorationPlan.mensajes_de_alerta && decorationPlan.mensajes_de_alerta.length > 0 && (
+                <div className="alerts-section">
+                  <h3>⚠️ Mensajes de Alerta</h3>
+                  <ul className="alerts-list">
+                    {decorationPlan.mensajes_de_alerta.map((alert, index) => (
+                      <li key={index}>{alert}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </section>
+          )}
+        </main>
+
+        <footer className="footer">
+        
+        </footer>
+      </div>
+    </>
   )
 }
 
 export default App
-

@@ -6,14 +6,17 @@
 
 body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #1e3c72 100%);
+  background: linear-gradient(180deg, #8B0000 0%, #DC143C 50%, #8B0000 100%);
   min-height: 100vh;
   color: #333;
   padding: 20px;
+  position: relative;
+  overflow-x: hidden;
 }
 
 #root {
   max-width: 1000px;
   margin: 0 auto;
+  position: relative;
+  z-index: 2;
 }
-
