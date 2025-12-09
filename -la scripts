@@ -1,0 +1,15 @@
+.github/workflows/ci.yml
+.gitignore
+README.md
+package.json
+postcss.config.cjs
+scripts/init_frontend_mvp.sh
+src/App.tsx
+src/components/Canvas/Canvas.tsx
+src/index.css
+src/main.tsx
+src/pages/Editor.tsx
+src/pages/Home.tsx
+tailwind.config.cjs
+tsconfig.json
+vite.config.ts
