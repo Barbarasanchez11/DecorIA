@@ -68,8 +68,7 @@ def test_generate_recommendations():
     assert "ÁRBOL" in recommendations or "ADORNOS" in recommendations
 
 
-@pytest.mark.asyncio
-async def test_agent_with_tool_calling(mock_settings):
+def test_agent_with_tool_calling(mock_settings):
     """Test agent with tool calling using mocks."""
     
     # Create mock response for first call (model wants to call analyze_family)
@@ -127,8 +126,9 @@ async def test_agent_with_tool_calling(mock_settings):
         ]
         
         # Create agent and test
+        import asyncio
         agent = DecoAgent(mock_settings)
-        result = await agent.generate_plan("Tengo dos gatos y un niño pequeño")
+        result = asyncio.run(agent.generate_plan("Tengo dos gatos y un niño pequeño"))
         
         # Verify result structure
         assert "plan_decoracion" in result
@@ -141,8 +141,7 @@ async def test_agent_with_tool_calling(mock_settings):
         assert mock_client.chat.completions.create.call_count == 3
 
 
-@pytest.mark.asyncio
-async def test_agent_fallback_without_api(mock_settings):
+def test_agent_fallback_without_api(mock_settings):
     """Test agent fallback behavior when API is not available."""
     
     with patch('backend.agent.agent.AzureOpenAI') as mock_openai_class:
@@ -152,8 +151,9 @@ async def test_agent_fallback_without_api(mock_settings):
         # Simulate API error
         mock_client.chat.completions.create.side_effect = Exception("API Error")
         
+        import asyncio
         agent = DecoAgent(mock_settings)
-        result = await agent.generate_plan("Tengo un gato")
+        result = asyncio.run(agent.generate_plan("Tengo un gato"))
         
         # Should return error response with fallback structure
         assert "plan_decoracion" in result
