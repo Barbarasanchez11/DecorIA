@@ -143,14 +143,20 @@ Responde siempre en español y con un tono humorístico pero profesional."""
         try:
             while iteration < max_iterations:
                 # Call the model with current messages and available tools
-                response = self.client.chat.completions.create(
-                    model=self.deployment_name,
-                    messages=messages,
-                    tools=self.TOOLS,
-                    tool_choice="auto",  # Let the model decide when to use tools
-                    temperature=0.7,
-                    max_tokens=1500
-                )
+                # Note: gpt-5-mini uses max_completion_tokens and doesn't support custom temperature
+                create_params = {
+                    "model": self.deployment_name,
+                    "messages": messages,
+                    "tools": self.TOOLS,
+                    "tool_choice": "auto",  # Let the model decide when to use tools
+                    "max_completion_tokens": 1500  # Use max_completion_tokens for newer models
+                }
+                
+                # Only add temperature for models that support it (not gpt-5-mini)
+                if "gpt-5" not in self.deployment_name.lower():
+                    create_params["temperature"] = 0.7
+                
+                response = self.client.chat.completions.create(**create_params)
                 
                 message = response.choices[0].message
                 
@@ -246,9 +252,18 @@ Responde siempre en español y con un tono humorístico pero profesional."""
         familia_data = analyze_family(original_description)
         chaos_scenarios = simulate_chaos(familia_data)
         
+        # Extract text from scenarios (new format returns dicts with texto, emoji, titulo)
+        alert_messages = []
+        if chaos_scenarios:
+            for scenario in chaos_scenarios[:3]:
+                if isinstance(scenario, dict):
+                    alert_messages.append(scenario.get("texto", str(scenario)))
+                else:
+                    alert_messages.append(str(scenario))
+        
         # Create structured response from content
         return {
             "plan_decoracion": content if content else generate_recommendations(familia_data),
             "nivel_de_riesgo": familia_data.get("nivel_de_caos", "medio"),
-            "mensajes_de_alerta": chaos_scenarios[:3]  # Limit to 3 alerts
+            "mensajes_de_alerta": alert_messages
         }

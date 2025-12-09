@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DecoAgent - Simulador de Caos Navideño</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎄 DecoAgent 🎄</h1>
+            <p class="subtitle">Simulador de Caos Navideño</p>
+        </header>
+
+        <main>
+            <section class="input-section">
+                <h2>Describe tu familia</h2>
+                <p class="description">Cuéntanos sobre tu familia: mascotas, niños, espacio, etc.</p>
+                <textarea 
+                    id="familyDescription" 
+                    placeholder="Ejemplo: Tengo dos gatos, un niño pequeño de 3 años y una casa pequeña..."
+                    rows="4"
+                ></textarea>
+                <button id="simulateBtn" class="btn-primary">🎲 Simular Escenarios de Caos</button>
+            </section>
+
+            <section id="scenariosSection" class="scenarios-section" style="display: none;">
+                <h2>Escenarios de Caos Detectados</h2>
+                <div id="scenariosContainer" class="scenarios-grid"></div>
+            </section>
+
+            <section id="loadingSection" class="loading-section" style="display: none;">
+                <div class="spinner"></div>
+                <p>Generando escenarios de caos...</p>
+            </section>
+
+            <section id="errorSection" class="error-section" style="display: none;">
+                <p class="error-message"></p>
+            </section>
+        </main>
+    </div>
+
+    <script type="module" src="dist/app.js"></script>
+</body>
+</html>
+

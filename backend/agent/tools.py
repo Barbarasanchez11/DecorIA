@@ -55,54 +55,126 @@ def analyze_family(descripcion: str) -> Dict[str, Any]:
     }
 
 
-def simulate_chaos(familia_data: Dict[str, Any]) -> List[str]:
+def simulate_chaos(familia_data: Dict[str, Any]) -> List[Dict[str, str]]:
     """
-    Generate humorous disaster scenarios based on family data.
+    Generate humorous disaster scenarios with visual elements based on family data.
     
     Args:
         familia_data: Family analysis data from analyze_family
         
     Returns:
-        List of humorous chaos scenarios
+        List of dictionaries with scenario text and emoji
     """
     scenarios = []
     etiquetas = familia_data.get("etiquetas", {})
     
     if etiquetas.get("gatos"):
-        scenarios.append("Tu gato decide que el árbol de Navidad es su nuevo poste de rascado. Adiós, adornos inferiores.")
-        scenarios.append("El gato escala el árbol como si fuera el Everest. Spoiler: el árbol no sobrevive.")
-        scenarios.append("Tu felino descubre que las luces LED son juguetes perfectos para morder. Adiós, cableado.")
+        scenarios.append({
+            "texto": "Tu gato decide que el árbol de Navidad es su nuevo poste de rascado. Adiós, adornos inferiores.",
+            "emoji": "🐱🎄",
+            "titulo": "Gato Trepador"
+        })
+        scenarios.append({
+            "texto": "El gato escala el árbol como si fuera el Everest. Spoiler: el árbol no sobrevive.",
+            "emoji": "🐈⛰️",
+            "titulo": "Escalada Épica"
+        })
+        scenarios.append({
+            "texto": "Tu felino descubre que las luces LED son juguetes perfectos para morder. Adiós, cableado.",
+            "emoji": "🐱💡",
+            "titulo": "Mordisco Eléctrico"
+        })
     
     if etiquetas.get("perros"):
-        scenarios.append("Tu perro confunde el árbol con un poste de hidrantes. El olor a pino nunca será el mismo.")
-        scenarios.append("El perro decide que los regalos son juguetes para él. Desembalaje anticipado garantizado.")
-        scenarios.append("Tu canino se emociona tanto con Papá Noel que derriba media decoración con la cola.")
+        scenarios.append({
+            "texto": "Tu perro confunde el árbol con un poste de hidrantes. El olor a pino nunca será el mismo.",
+            "emoji": "🐕🌲",
+            "titulo": "Confusión Canina"
+        })
+        scenarios.append({
+            "texto": "El perro decide que los regalos son juguetes para él. Desembalaje anticipado garantizado.",
+            "emoji": "🎁🐶",
+            "titulo": "Regalos Pre-Apertura"
+        })
+        scenarios.append({
+            "texto": "Tu canino se emociona tanto con Papá Noel que derriba media decoración con la cola.",
+            "emoji": "🐕🎅",
+            "titulo": "Cola Destructora"
+        })
     
     if etiquetas.get("niños"):
-        scenarios.append("Los niños convierten el árbol en una carrera de obstáculos. Los adornos son objetivos móviles.")
-        scenarios.append("Tu hijo pequeño descubre que las luces son 'comestibles'. Spoiler: no lo son.")
-        scenarios.append("Los niños organizan una 'batalla de nieve' en el salón. Con decoraciones navideñas como proyectiles.")
-        scenarios.append("Tu peque decide que el árbol necesita 'mejoras' con sus juguetes. El resultado es... creativo.")
+        scenarios.append({
+            "texto": "Los niños convierten el árbol en una carrera de obstáculos. Los adornos son objetivos móviles.",
+            "emoji": "👶🎯",
+            "titulo": "Carrera de Obstáculos"
+        })
+        scenarios.append({
+            "texto": "Tu hijo pequeño descubre que las luces son 'comestibles'. Spoiler: no lo son.",
+            "emoji": "🍽️💡",
+            "titulo": "Luces Comestibles"
+        })
+        scenarios.append({
+            "texto": "Los niños organizan una 'batalla de nieve' en el salón. Con decoraciones navideñas como proyectiles.",
+            "emoji": "❄️⚔️",
+            "titulo": "Batalla Navideña"
+        })
+        scenarios.append({
+            "texto": "Tu peque decide que el árbol necesita 'mejoras' con sus juguetes. El resultado es... creativo.",
+            "emoji": "🧸🎄",
+            "titulo": "Mejoras Creativas"
+        })
     
     if etiquetas.get("suegras"):
-        scenarios.append("Tu suegra inspecciona cada adorno y encuentra 47 formas de hacerlo 'mejor'. Tu paciencia se agota.")
-        scenarios.append("La suegra reorganiza toda la decoración mientras 'ayuda'. Nada queda donde lo pusiste.")
+        scenarios.append({
+            "texto": "Tu suegra inspecciona cada adorno y encuentra 47 formas de hacerlo 'mejor'. Tu paciencia se agota.",
+            "emoji": "👵🔍",
+            "titulo": "Inspección Exhaustiva"
+        })
+        scenarios.append({
+            "texto": "La suegra reorganiza toda la decoración mientras 'ayuda'. Nada queda donde lo pusiste.",
+            "emoji": "👵🔄",
+            "titulo": "Ayuda No Solicitada"
+        })
     
     if etiquetas.get("casa_pequeña"):
-        scenarios.append("El árbol ocupa el 60% del espacio habitable. Te mueves como en un laberinto navideño.")
-        scenarios.append("Cada decoración adicional reduce tu espacio vital. Próximamente: vivirás en el árbol.")
+        scenarios.append({
+            "texto": "El árbol ocupa el 60% del espacio habitable. Te mueves como en un laberinto navideño.",
+            "emoji": "🏠🌲",
+            "titulo": "Laberinto Navideño"
+        })
+        scenarios.append({
+            "texto": "Cada decoración adicional reduce tu espacio vital. Próximamente: vivirás en el árbol.",
+            "emoji": "📦🏡",
+            "titulo": "Espacio Vital"
+        })
     
     # Add combination scenarios
     if etiquetas.get("gatos") and etiquetas.get("perros"):
-        scenarios.append("Tu gato y perro se alían para derribar el árbol. Es un complot organizado.")
+        scenarios.append({
+            "texto": "Tu gato y perro se alían para derribar el árbol. Es un complot organizado.",
+            "emoji": "🐱🐕🤝",
+            "titulo": "Complot Animal"
+        })
     
     if etiquetas.get("niños") and etiquetas.get("casa_pequeña"):
-        scenarios.append("Los niños + espacio pequeño = caos multiplicado. Cada movimiento es un riesgo calculado.")
+        scenarios.append({
+            "texto": "Los niños + espacio pequeño = caos multiplicado. Cada movimiento es un riesgo calculado.",
+            "emoji": "👶🏠💥",
+            "titulo": "Caos Multiplicado"
+        })
     
     # If no specific scenarios, add generic ones
     if not scenarios:
-        scenarios.append("Algo inesperado siempre pasa. Es la ley de Murphy navideña.")
-        scenarios.append("La decoración perfecta existe... hasta que alguien la toca.")
+        scenarios.append({
+            "texto": "Algo inesperado siempre pasa. Es la ley de Murphy navideña.",
+            "emoji": "🎲🎄",
+            "titulo": "Ley de Murphy"
+        })
+        scenarios.append({
+            "texto": "La decoración perfecta existe... hasta que alguien la toca.",
+            "emoji": "✨👆",
+            "titulo": "Decoración Perfecta"
+        })
     
     return scenarios
 
