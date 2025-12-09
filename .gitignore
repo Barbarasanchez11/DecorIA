@@ -1,0 +1,7 @@
+# Ignorar node_modules y builds
+node_modules
+dist
+.env
+.vscode
+.idea
+.DS_Store
