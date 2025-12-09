@@ -148,8 +148,7 @@ Responde siempre en español y con un tono humorístico pero profesional."""
                     messages=messages,
                     tools=self.TOOLS,
                     tool_choice="auto",  # Let the model decide when to use tools
-                    temperature=0.7,
-                    max_tokens=1500
+                    max_completion_tokens=1500  # Use max_completion_tokens for gpt-5-mini
                 )
                 
                 message = response.choices[0].message
@@ -246,9 +245,17 @@ Responde siempre en español y con un tono humorístico pero profesional."""
         familia_data = analyze_family(original_description)
         chaos_scenarios = simulate_chaos(familia_data)
         
+        # Extract text from scenarios (they are now dicts with texto, emoji, titulo)
+        alert_messages = []
+        for scenario in chaos_scenarios[:3]:
+            if isinstance(scenario, dict):
+                alert_messages.append(scenario.get("texto", str(scenario)))
+            else:
+                alert_messages.append(str(scenario))
+        
         # Create structured response from content
         return {
             "plan_decoracion": content if content else generate_recommendations(familia_data),
             "nivel_de_riesgo": familia_data.get("nivel_de_caos", "medio"),
-            "mensajes_de_alerta": chaos_scenarios[:3]  # Limit to 3 alerts
+            "mensajes_de_alerta": alert_messages
         }
